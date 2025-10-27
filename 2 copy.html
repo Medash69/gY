@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Programme 10 jours - Entraînement</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <style>
+        body {
+        background: #f8f9fa;
+      }
+      .exercise-card img {
+        object-fit: cover;
+        height: 280px;
+      }
+      .muscle-badge {
+        font-size: 0.8rem;
+      }
+      .day-tab {
+        max-height: 95vh;
+        overflow-y: auto;
+        padding-right: 8px;
+      }
+      .exercise-row {
+        margin-bottom: 1rem;
+      }
+
+      /* Full largeur + padding */
+      .container-fluid-custom {
+        width: 100%;
+        padding-left: 40px;
+        padding-right: 40px;
+      }
+
+      /* Liste jours largeur fixe */
+      .sidebar-days {
+        width: 300px;
+        flex: 0 0 300px;
+      }
+
+      /* Images grandes */
+      .exercise-card img {
+        object-fit: cover;
+        width: 100%;
+        max-width: 600px;
+        height: 600px;
+        margin: 0 auto;
+        display: block;
+      }
+
+      .muscle-badge {
+        font-size: 0.8rem;
+      }
+
+      .day-tab {
+        max-height: 95vh;
+        overflow-y: auto;
+        padding-right: 8px;
+      }
+
+      .exercise-row {
+        margin-bottom: 1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-3">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#">Programme 10 jours</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navMenu"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="#">Entraînement</a>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Full écran avec padding -->
+    <div class="container-fluid-custom">
+      <div class="d-flex">
+        <!-- Liste des jours -->
+        <div class="sidebar-days me-3">
+          <div class="list-group" id="list-tab" role="tablist">
+            <button class="list-group-item list-group-item-action active" data-bs-toggle="list" data-bs-target="#day1">Jour 1 – Push</button>
+            <button class="list-group-item list-group-item-action" data-bs-toggle="list" data-bs-target="#day2">Jour 2 – Pull</button>
+            <button class="list-group-item list-group-item-action" data-bs-toggle="list" data-bs-target="#day3">Jour 3 – Repos</button>
+            <button class="list-group-item list-group-item-action" data-bs-toggle="list" data-bs-target="#day4">Jour 4 – Legs</button>
+            <button class="list-group-item list-group-item-action" data-bs-toggle="list" data-bs-target="#day5">Jour 5 – Repos</button>
+            <button class="list-group-item list-group-item-action" data-bs-toggle="list" data-bs-target="#day6">Jour 6 – Chest + Back</button>
+            <button class="list-group-item list-group-item-action" data-bs-toggle="list" data-bs-target="#day7">Jour 7 – Épaules + Bras</button>
+            <button class="list-group-item list-group-item-action" data-bs-toggle="list" data-bs-target="#day8">Jour 8 – Repos</button>
+            <button class="list-group-item list-group-item-action" data-bs-toggle="list" data-bs-target="#day9">Jour 9 – Legs (var.)</button>
+            <button class="list-group-item list-group-item-action" data-bs-toggle="list" data-bs-target="#day10">Jour 10 – Repos</button>
+          </div>
+        </div>
+
+        <!-- Contenu exercices -->
+        <div class="flex-grow-1">
+          <div class="tab-content day-tab">
+            
+            <!-- Jour 1 -->
+            <div class="tab-pane fade show active" id="day1">
+              <h3>Jour 1 – Push (Poitrine + Épaules + Triceps)</h3>
+              <div class="exercise-row row">
+                <div class="col-md-6"><div class="card exercise-card"><img src="https://www.docteur-fitness.com/wp-content/uploads/2019/08/developpe-couche.gif"><div class="card-body"><h5>Développé couché</h5><span class="badge bg-primary">Pectoraux</span></div></div></div>
+                <div class="col-md-6"><div class="card exercise-card"><img src="https://www.docteur-fitness.com/wp-content/uploads/2000/06/developpe-incline-halteres-exercice-musculation.gif"><div class="card-body"><h5>Développé incliné haltères</h5><span class="badge bg-primary">Haut pecs</span></div></div></div>
+              </div>
+              <div class="exercise-row row">
+                <div class="col-md-6"><div class="card exercise-card"><img src="https://www.docteur-fitness.com/wp-content/uploads/2000/04/ecarte-halteres.gif"><div class="card-body"><h5>Écartés haltères</h5><span class="badge bg-primary">Ouverture poitrine</span></div></div></div>
+                <div class="col-md-6"><div class="card exercise-card"><img src="https://www.docteur-fitness.com/wp-content/uploads/2000/06/developpe-militaire-assis.gif"><div class="card-body"><h5>Développé militaire</h5><span class="badge bg-primary">Épaules</span></div></div></div>
+              </div>
+            </div>
+
+            <!-- Jour 2 -->
+            <div class="tab-pane fade" id="day2">
+              <h3>Jour 2 – Pull (Dos + Biceps)</h3>
+              <div class="exercise-row row">
+                <div class="col-md-6"><div class="card exercise-card"><img src="https://www.docteur-fitness.com/wp-content/uploads/2019/08/traction-large.gif"><div class="card-body"><h5>Tractions pronation</h5><span class="badge bg-success">Dos</span></div></div></div>
+                <div class="col-md-6"><div class="card exercise-card"><img src="https://www.docteur-fitness.com/wp-content/uploads/2019/08/rowing-barre.gif"><div class="card-body"><h5>Rowing barre</h5><span class="badge bg-success">Dos</span></div></div></div>
+              </div>
+              <div class="exercise-row row">
+                <div class="col-md-6"><div class="card exercise-card"><img src="https://www.docteur-fitness.com/wp-content/uploads/2000/05/curl-barre.gif"><div class="card-body"><h5>Curl barre</h5><span class="badge bg-info">Biceps</span></div></div></div>
+              </div>
+            </div>
+
+            <!-- Jour 3 -->
+            <div class="tab-pane fade" id="day3"><h3>Jour 3 – Repos</h3></div>
+
+            <!-- Jour 4 -->
+            <div class="tab-pane fade" id="day4">
+              <h3>Jour 4 – Legs (Jambes)</h3>
+              <div class="exercise-row row">
+                <div class="col-md-6"><div class="card exercise-card"><img src="https://www.docteur-fitness.com/wp-content/uploads/2019/08/squat-barre.gif"><div class="card-body"><h5>Squat</h5><span class="badge bg-danger">Cuisses</span></div></div></div>
+                <div class="col-md-6"><div class="card exercise-card"><img src="https://www.docteur-fitness.com/wp-content/uploads/2019/08/fente.gif"><div class="card-body"><h5>Fentes</h5><span class="badge bg-danger">Jambes</span></div></div></div>
+              </div>
+              <div class="exercise-row row">
+                <div class="col-md-6"><div class="card exercise-card"><img src="https://www.docteur-fitness.com/wp-content/uploads/2000/06/souleve-de-terre-jambes-tendues.gif"><div class="card-body"><h5>Soulevé jambes tendues</h5><span class="badge bg-danger">Ischios</span></div></div></div>
+              </div>
+            </div>
+
+            <!-- Jour 5 -->
+            <div class="tab-pane fade" id="day5"><h3>Jour 5 – Repos</h3></div>
+
+            <!-- Jour 6 -->
+            <div class="tab-pane fade" id="day6">
+              <h3>Jour 6 – Chest + Back</h3>
+              <div class="exercise-row row">
+                <div class="col-md-6"><div class="card exercise-card"><img src="https://www.docteur-fitness.com/wp-content/uploads/2000/06/pull-over.gif"><div class="card-body"><h5>Pullover haltères</h5><span class="badge bg-primary">Poitrine + Dos</span></div></div></div>
+                <div class="col-md-6"><div class="card exercise-card"><img src="https://www.docteur-fitness.com/wp-content/uploads/2019/08/tirage-horizontal-poulie.gif"><div class="card-body"><h5>Tirage horizontal</h5><span class="badge bg-success">Dos</span></div></div></div>
+              </div>
+            </div>
+
+            <!-- Jour 7 -->
+            <div class="tab-pane fade" id="day7">
+              <h3>Jour 7 – Épaules + Bras</h3>
+              <div class="exercise-row row">
+                <div class="col-md-6"><div class="card exercise-card"><img src="https://www.docteur-fitness.com/wp-content/uploads/2000/06/elevation-laterale.gif"><div class="card-body"><h5>Élévations latérales</h5><span class="badge bg-primary">Épaules</span></div></div></div>
+                <div class="col-md-6"><div class="card exercise-card"><img src="https://www.docteur-fitness.com/wp-content/uploads/2000/05/extension-barre-front.gif"><div class="card-body"><h5>Extension triceps barre front</h5><span class="badge bg-warning">Triceps</span></div></div></div>
+              </div>
+              <div class="exercise-row row">
+                <div class="col-md-6"><div class="card exercise-card"><img src="https://www.docteur-fitness.com/wp-content/uploads/2000/05/curl-incline.gif"><div class="card-body"><h5>Curl incliné</h5><span class="badge bg-info">Biceps</span></div></div></div>
+              </div>
+            </div>
+
+            <!-- Jour 8 -->
+            <div class="tab-pane fade" id="day8"><h3>Jour 8 – Repos</h3></div>
+
+            <!-- Jour 9 -->
+            <div class="tab-pane fade" id="day9">
+              <h3>Jour 9 – Legs (Variante)</h3>
+              <div class="exercise-row row">
+                <div class="col-md-6"><div class="card exercise-card"><img src="https://www.docteur-fitness.com/wp-content/uploads/2019/08/leg-extension.gif"><div class="card-body"><h5>Leg extension</h5><span class="badge bg-danger">Quadriceps</span></div></div></div>
+                <div class="col-md-6"><div class="card exercise-card"><img src="https://www.docteur-fitness.com/wp-content/uploads/2019/08/leg-curl.gif"><div class="card-body"><h5>Leg curl</h5><span class="badge bg-danger">Ischios</span></div></div></div>
+              </div>
+            </div>
+
+            <!-- Jour 10 -->
+            <div class="tab-pane fade" id="day10"><h3>Jour 10 – Repos</h3></div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

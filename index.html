@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Programme 10 jours - Entraînement</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        background: #f8f9fa;
+      }
+      .exercise-card img {
+        object-fit: cover;
+        height: 280px;
+      }
+      .muscle-badge {
+        font-size: 0.8rem;
+      }
+      .day-tab {
+        max-height: 95vh;
+        overflow-y: auto;
+        padding-right: 8px;
+      }
+      .exercise-row {
+        margin-bottom: 1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-3">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#">Programme 10 jours</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navMenu"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="#">Entraînement</a>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-3 mb-3">
+          <div class="list-group" id="list-tab" role="tablist">
+            <!-- Jours -->
+            <button
+              class="list-group-item list-group-item-action active"
+              id="list-day1-list"
+              data-bs-toggle="list"
+              data-bs-target="#day1"
+              type="button"
+              role="tab"
+            >
+              Jour 1 – Push
+            </button>
+            <button
+              class="list-group-item list-group-item-action"
+              id="list-day2-list"
+              data-bs-toggle="list"
+              data-bs-target="#day2"
+              type="button"
+              role="tab"
+            >
+              Jour 2 – Pull
+            </button>
+            <button
+              class="list-group-item list-group-item-action"
+              id="list-day3-list"
+              data-bs-toggle="list"
+              data-bs-target="#day3"
+              type="button"
+              role="tab"
+            >
+              Jour 3 – Repos
+            </button>
+            <button
+              class="list-group-item list-group-item-action"
+              id="list-day4-list"
+              data-bs-toggle="list"
+              data-bs-target="#day4"
+              type="button"
+              role="tab"
+            >
+              Jour 4 – Legs
+            </button>
+            <button
+              class="list-group-item list-group-item-action"
+              id="list-day5-list"
+              data-bs-toggle="list"
+              data-bs-target="#day5"
+              type="button"
+              role="tab"
+            >
+              Jour 5 – Repos
+            </button>
+            <button
+              class="list-group-item list-group-item-action"
+              id="list-day6-list"
+              data-bs-toggle="list"
+              data-bs-target="#day6"
+              type="button"
+              role="tab"
+            >
+              Jour 6 – Chest + Back
+            </button>
+            <button
+              class="list-group-item list-group-item-action"
+              id="list-day7-list"
+              data-bs-toggle="list"
+              data-bs-target="#day7"
+              type="button"
+              role="tab"
+            >
+              Jour 7 – Shoulder + Bras
+            </button>
+            <button
+              class="list-group-item list-group-item-action"
+              id="list-day8-list"
+              data-bs-toggle="list"
+              data-bs-target="#day8"
+              type="button"
+              role="tab"
+            >
+              Jour 8 – Repos
+            </button>
+            <button
+              class="list-group-item list-group-item-action"
+              id="list-day9-list"
+              data-bs-toggle="list"
+              data-bs-target="#day9"
+              type="button"
+              role="tab"
+            >
+              Jour 9 – Legs (var.)
+            </button>
+            <button
+              class="list-group-item list-group-item-action"
+              id="list-day10-list"
+              data-bs-toggle="list"
+              data-bs-target="#day10"
+              type="button"
+              role="tab"
+            >
+              Jour 10 – Repos
+            </button>
+          </div>
+        </div>
+
+        <div class="col-lg-9">
+          <div class="tab-content day-tab" id="nav-tabContent">
+            <!-- Jour 1 -->
+            <div class="tab-pane fade show active" id="day1" role="tabpanel">
+              <h3>Jour 1 – Push (Poitrine + Épaules avant + Triceps)</h3>
+
+              <!-- Exercise list -->
+              <div class="exercise-row row">
+                <!-- Card template -->
+                <div class="col-md-6">
+                  <div class="card exercise-card">
+                    <div class="row g-0">
+                      <div class="col-5">
+                        <img
+                          src="https://www.docteur-fitness.com/wp-content/uploads/2019/08/developpe-couche.gif"
+                          class="img-fluid rounded-start"
+                          alt="Développé couché"
+                        />
+                      </div>
+                      <div class="col-7">
+                        <div class="card-body">
+                          <h5 class="card-title">Développé couché (barre)</h5>
+                          <p class="card-text">
+                            <span class="badge bg-primary muscle-badge"
+                              >Pectoraux</span
+                            >
+                          </p>
+                          <p class="card-text small">
+                            Mouvement de base pour travailler la force et la
+                            masse des pectoraux. Conserver pieds au sol et
+                            descendre la barre contrôlée.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6 mt-3 mt-md-0">
+                  <div class="card exercise-card">
+                    <div class="row g-0">
+                      <div class="col-5">
+                        <img
+                          src="https://www.docteur-fitness.com/wp-content/uploads/2000/06/developpe-incline-halteres-exercice-musculation.gif"
+                          class="img-fluid rounded-start"
+                          alt="Développé incliné haltères"
+                        />
+                      </div>
+                      <div class="col-7">
+                        <div class="card-body">
+                          <h5 class="card-title">Développé incliné haltères</h5>
+                          <p class="card-text">
+                            <span class="badge bg-primary muscle-badge"
+                              >Haut de la poitrine</span
+                            >
+                          </p>
+                          <p class="card-text small">
+                            Cible le faisceau supérieur des pectoraux et
+                            l'épaule antérieure. Inclinaison 30–45° recommandée.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="exercise-row row">
+                <div class="col-md-6">
+                  <div class="card exercise-card">
+                    <img
+                      src="https://www.docteur-fitness.com/wp-content/uploads/2022/09/ecarte-couche-haltere.gif"
+                      class="card-img-top"
+                      alt="Écartés poulie"
+                    />
+                    <div class="card-body">
+                      <h5 class="card-title">Écartés poulie ou haltères</h5>
+                      <p class="card-text">
+                        <span class="badge bg-primary muscle-badge"
+                          >Poitrine (ouverture)</span
+                        >
+                      </p>
+                      <p class="card-text small">
+                        Étirement et contraction du muscle pectoral, bon pour la
+                        définition.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <div class="card exercise-card">
+                    <img
+                      src="https://www.muscle-masse.fr/wp-content/uploads/2023/09/developpe-arnold-exercice-musculation.gif"
+                      class="card-img-top"
+                      alt="Développé militaire"
+                    />
+                    <div class="card-body">
+                      <h5 class="card-title">Développé militaire assis</h5>
+                      <p class="card-text">
+                        <span class="badge bg-warning muscle-badge"
+                          >Épaules avant</span
+                        >
+                      </p>
+                      <p class="card-text small">
+                        Travaille principalement l'épaule antérieure et la
+                        stabilité du tronc.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="exercise-row row">
+                <div class="col-md-6">
+                  <div class="card exercise-card">
+                    <img
+                      src="https://www.docteur-fitness.com/wp-content/uploads/2022/02/elevations-laterales-poulie-unilaterales.gif"
+                      class="card-img-top"
+                      alt="Élévations latérales"
+                    />
+                    <div class="card-body">
+                      <h5 class="card-title">Élévations latérales poulie</h5>
+                      <p class="card-text">
+                        <span class="badge bg-warning muscle-badge"
+                          >Épaules côté</span
+                        >
+                      </p>
+                      <p class="card-text small">
+                        Isolation pour les deltoïdes moyens — répéter contrôle
+                        et amplitude.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <div class="card exercise-card">
+                    <img
+                      src="https://www.docteur-fitness.com/wp-content/uploads/2021/10/extension-triceps-poulie-haute-corde.gif"
+                      class="card-img-top"
+                      alt="Extensions triceps"
+                    />
+                    <div class="card-body">
+                      <h5 class="card-title">Extensions triceps à la poulie</h5>
+                      <p class="card-text">
+                        <span class="badge bg-danger muscle-badge"
+                          >Triceps</span
+                        >
+                      </p>
+                      <p class="card-text small">
+                        Mouvement d'isolation pour la portion externe du
+                        triceps.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="exercise-row row">
+                <div class="col-12">
+                  <div class="card exercise-card">
+                    <div class="row g-0">
+                      <div class="col-4">
+                        <img
+                          src="https://www.docteur-fitness.com/wp-content/uploads/2021/09/dips-sur-banc.gif"
+                          class="img-fluid rounded-start"
+                          alt="Dips"
+                        />
+                      </div>
+                      <div class="col-8">
+                        <div class="card-body">
+                          <h5 class="card-title">Dips à la machine ou banc</h5>
+                          <p class="card-text">
+                            <span class="badge bg-danger muscle-badge"
+                              >Triceps (aussi pecs selon l'inclinaison)</span
+                            >
+                          </p>
+                          <p class="card-text small">
+                            Exercice polyarticulaire puissant pour finir la
+                            séance Push.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Jour 2 -->
+            <div class="tab-pane fade" id="day2" role="tabpanel">
+              <h3>Jour 2 – Pull (Dos + Épaules arrière + Biceps)</h3>
+
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="card exercise-card mb-3">
+                    <img
+                      src="https://boxlifemagazine.com/wp-content/uploads//2023/06/traction-assistee-machine-3.gif"
+                      class="card-img-top"
+                      alt="Tractions pronation"
+                    />
+                    <div class="card-body">
+                      <h5 class="card-title">Tractions pronation</h5>
+                      <p class="card-text">
+                        <span class="badge bg-primary muscle-badge"
+                          >Dos (largeur)</span
+                        >
+                      </p>
+                      <p class="card-text small">
+                        Variante large pour cibler le grand dorsal.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <div class="card exercise-card mb-3">
+                    <img
+                      src="https://www.docteur-fitness.com/wp-content/uploads/2022/02/tirage-horizontal-poulie.gif"
+                      class="card-img-top"
+                      alt="Rowing poulie basse"
+                    />
+                    <div class="card-body">
+                      <h5 class="card-title">Rowing poulie basse</h5>
+                      <p class="card-text">
+                        <span class="badge bg-primary muscle-badge"
+                          >Épaisseur du dos</span
+                        >
+                      </p>
+                      <p class="card-text small">
+                        Conserver dos droit et tirer avec les coudes.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <div class="card exercise-card mb-3">
+                    <img
+                      src="https://www.docteur-fitness.com/wp-content/uploads/2021/11/tirage-vertical-poitrine.gif"
+                      class="card-img-top"
+                      alt="Tirage vertical"
+                    />
+                    <div class="card-body">
+                      <h5 class="card-title">Tirage vertical à la poulie</h5>
+                      <p class="card-text">
+                        <span class="badge bg-primary muscle-badge"
+                          >Grand dorsal</span
+                        >
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <div class="card exercise-card mb-3">
+                    <img
+                      src="https://www.docteur-fitness.com/wp-content/uploads/2021/08/rowing-haltere-un-bras.gif"
+                      class="card-img-top"
+                      alt="Rowing haltère un bras"
+                    />
+                    <div class="card-body">
+                      <h5 class="card-title">Rowing haltère un bras</h5>
+                      <p class="card-text">
+                        <span class="badge bg-primary muscle-badge"
+                          >Épaisseur dos</span
+                        >
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <div class="card exercise-card mb-3">
+                    <img
+                      src="https://www.docteur-fitness.com/wp-content/uploads/2022/01/face-pull-poulie-haute.gif"
+                      class="card-img-top"
+                      alt="Face Pull"
+                    />
+                    <div class="card-body">
+                      <h5 class="card-title">Face Pull (corde)</h5>
+                      <p class="card-text">
+                        <span class="badge bg-warning muscle-badge"
+                          >Arrière épaules</span
+                        >
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <div class="card exercise-card mb-3">
+                    <img
+                      src="https://www.docteur-fitness.com/wp-content/uploads/2022/01/curl-au-pupitre-barre-ez-larry-scott.gif"
+                      class="card-img-top"
+                      alt="Curl barre EZ"
+                    />
+                    <div class="card-body">
+                      <h5 class="card-title">Curl barre EZ</h5>
+                      <p class="card-text">
+                        <span class="badge bg-success muscle-badge"
+                          >Biceps</span
+                        >
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <div class="card exercise-card mb-3">
+                    <img
+                      src="https://www.docteur-fitness.com/wp-content/uploads/2021/10/curl-haltere-incline.gif"
+                      class="card-img-top"
+                      alt="Curl incliné"
+                    />
+                    <div class="card-body">
+                      <h5 class="card-title">Curl incliné haltères</h5>
+                      <p class="card-text">
+                        <span class="badge bg-success muscle-badge"
+                          >Biceps long</span
+                        >
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Jour 3 Repos -->
+            <div class="tab-pane fade" id="day3" role="tabpanel">
+              <h3>Jour 3 – Repos</h3>
+              <p>Repos actif conseillé : marche, étirements, mobilité.</p>
+            </div>
+
+            <!-- Jour 4 Legs -->
+            <div class="tab-pane fade" id="day4" role="tabpanel">
+              <h3>Jour 4 – Legs</h3>
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <div class="card exercise-card">
+                    <img
+                      src="https://knowledge-fitness.com/wp-content/uploads/2025/01/homme-faisant-un-squat-avec-barre.gif"
+                      class="card-img-top"
+                      alt="Squat"
+                    />
+                    <div class="card-body">
+                      <h5 class="card-title">Squat libre</h5>
+                      <p class="card-text">
+                        <span class="badge bg-primary muscle-badge"
+                          >Quadriceps + Fessiers</span
+                        >
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                  <div class="card exercise-card">
+                    <img
+                      src="https://www.docteur-fitness.com/wp-content/uploads/2022/08/presse-a-cuisses-inclinee.gif"
+                      class="card-img-top"
+                      alt="Presse"
+                    />
+                    <div class="card-body">
+                      <h5 class="card-title">Presse à cuisse</h5>
+                      <p class="card-text">
+                        <span class="badge bg-primary muscle-badge"
+                          >Quadriceps</span
+                        >
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                  <div class="card exercise-card">
+                    <img
+                      src="https://www.docteur-fitness.com/wp-content/uploads/2022/12/split-squat-smith-machine.gif"
+                      class="card-img-top"
+                      alt="Fentes"
+                    />
+                    <div class="card-body">
+                      <h5 class="card-title">Fentes marchées / Smith</h5>
+                      <p class="card-text">
+                        <span class="badge bg-primary muscle-badge"
+                          >Fessiers / Quadriceps</span
+                        >
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                  <div class="card exercise-card">
+                    <img
+                      src="https://fitnessprogramer.com/wp-content/uploads/2021/02/LEG-EXTENSION.gif"
+                      class="card-img-top"
+                      alt="Leg extension"
+                    />
+                    <div class="card-body">
+                      <h5 class="card-title">Leg extension</h5>
+                      <p class="card-text">
+                        <span class="badge bg-primary muscle-badge"
+                          >Quadriceps</span
+                        >
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                  <div class="card exercise-card">
+                    <img
+                      src="https://www.docteur-fitness.com/wp-content/uploads/2022/02/leg-curl-assis-machine.gif"
+                      class="card-img-top"
+                      alt="Leg curl"
+                    />
+                    <div class="card-body">
+                      <h5 class="card-title">Leg curl assis</h5>
+                      <p class="card-text">
+                        <span class="badge bg-primary muscle-badge"
+                          >Ischios</span
+                        >
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                  <div class="card exercise-card">
+                    <img
+                      src="https://www.docteur-fitness.com/wp-content/uploads/2021/12/hips-thrust.gif"
+                      class="card-img-top"
+                      alt="Hip thrust"
+                    />
+                    <div class="card-body">
+                      <h5 class="card-title">Hip thrust</h5>
+                      <p class="card-text">
+                        <span class="badge bg-primary muscle-badge"
+                          >Fessiers</span
+                        >
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                  <div class="card exercise-card">
+                    <img
+                      src="https://www.docteur-fitness.com/wp-content/uploads/2021/10/extension-mollets-debout-machine.gif"
+                      class="card-img-top"
+                      alt="Mollets debout"
+                    />
+                    <div class="card-body">
+                      <h5 class="card-title">Mollets debout</h5>
+                      <p class="card-text">
+                        <span class="badge bg-secondary muscle-badge"
+                          >Mollets</span
+                        >
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                  <div class="card exercise-card">
+                    <img
+                      src="https://www.docteur-fitness.com/wp-content/uploads/2021/10/extension-mollets-assis-machine.gif"
+                      class="card-img-top"
+                      alt="Mollets assis"
+                    />
+                    <div class="card-body">
+                      <h5 class="card-title">Mollets assis</h5>
+                      <p class="card-text">
+                        <span class="badge bg-secondary muscle-badge"
+                          >Mollets</span
+                        >
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Jour 5 Repos -->
+            <div class="tab-pane fade" id="day5" role="tabpanel">
+              <h3>Jour 5 – Repos</h3>
+              <p>Repos conseillé — récupération musculaire.</p>
+            </div>
+
+            <!-- Jour 6 Chest + Back -->
+            <div class="tab-pane fade" id="day6" role="tabpanel">
+              <h3>Jour 6 – Chest + Back</h3>
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <div class="card exercise-card">
+                    <img
+                      src="https://www.docteur-fitness.com/wp-content/uploads/2022/08/developpe-incline-machine-guidee-haut-pectoraux.gif"
+                      class="card-img-top"
+                      alt="Développé incliné barre"
+                    />
+                    <div class="card-body">
+                      <h5 class="card-title">Développé incliné barre</h5>
+                      <p class="card-text">
+                        <span class="badge bg-primary muscle-badge"
+                          >Poitrine</span
+                        >
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                  <div class="card exercise-card">
+                    <img
+                      src="https://boxlifemagazine.com/wp-content/uploads//2023/06/pec-deck-butterfly-exercice-musculation-1.gif"
+                      class="card-img-top"
+                      alt="Écartés poulie"
+                    />
+                    <div class="card-body">
+                      <h5 class="card-title">Écartés poulie</h5>
+                      <p class="card-text">
+                        <span class="badge bg-primary muscle-badge"
+                          >Poitrine</span
+                        >
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                  <div class="card exercise-card">
+                    <img
+                      src="https://www.docteur-fitness.com/wp-content/uploads/2022/01/rowing-t-bar-machine.gif"
+                      class="card-img-top"
+                      alt="Rowing T"
+                    />
+                    <div class="card-body">
+                      <h5 class="card-title">Rowing barre en T machine</h5>
+                      <p class="card-text">
+                        <span class="badge bg-primary muscle-badge">Dos</span>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                  <div class="card exercise-card">
+                    <img
+                      src="https://boxlifemagazine.com/wp-content/uploads//2023/06/traction-assistee-machine.gif"
+                      class="card-img-top"
+                      alt="Tractions supination"
+                    />
+                    <div class="card-body">
+                      <h5 class="card-title">Tractions supination</h5>
+                      <p class="card-text">
+                        <span class="badge bg-primary muscle-badge"
+                          >Dos + Biceps</span
+                        >
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                  <div class="card exercise-card">
+                    <img
+                      src="https://www.body-burn.com/wp-content/uploads/2025/08/exercice-pull-over-poulie.gif"
+                      class="card-img-top"
+                      alt="Pull-over"
+                    />
+                    <div class="card-body">
+                      <h5 class="card-title">Pull-over haltère</h5>
+                      <p class="card-text">
+                        <span class="badge bg-primary muscle-badge"
+                          >Dos + Poitrine</span
+                        >
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                  <div class="card exercise-card">
+                    <img
+                      src="https://www.docteur-fitness.com/wp-content/uploads/2022/11/shrugs-avec-halteres.gif"
+                      class="card-img-top"
+                      alt="Shrugs"
+                    />
+                    <div class="card-body">
+                      <h5 class="card-title">Shrugs (haussement d'épaules)</h5>
+                      <p class="card-text">
+                        <span class="badge bg-secondary muscle-badge"
+                          >Trapèzes</span
+                        >
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Jour 7 Shoulder + Bras -->
+            <div class="tab-pane fade" id="day7" role="tabpanel">
+              <h3>Jour 7 – Shoulder + Bras</h3>
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <div class="card exercise-card">
+                    <img
+                      src="https://www.streetliftings.fr/wp-content/uploads/2025/01/execution-du-mouvement-Developpe-assis-avec-halteres.gif"
+                      class="card-img-top"
+                      alt="Développé haltères"
+                    />
+                    <div class="card-body">
+                      <h5 class="card-title">Développé haltères assis</h5>
+                      <p class="card-text">
+                        <span class="badge bg-warning muscle-badge"
+                          >Épaules avant</span
+                        >
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                  <div class="card exercise-card">
+                    <img
+                      src="https://www.fitadium.com/conseils/wp-content/uploads/2020/08/03341301-Dumbbell-Lateral-Raise_shoulder_720.gif"
+                      class="card-img-top"
+                      alt="Elévations"
+                    />
+                    <div class="card-body">
+                      <h5 class="card-title">Élévations latérales</h5>
+                      <p class="card-text">
+                        <span class="badge bg-warning muscle-badge"
+                          >Épaules côté</span
+                        >
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                  <div class="card exercise-card">
+                    <img
+                      src="https://bookingmycoach.com/wp-content/uploads/2025/03/face-pull-poulie-haute.gif"
+                      class="card-img-top"
+                      alt="Oiseau"
+                    />
+                    <div class="card-body">
+                      <h5 class="card-title">Oiseau poulie ou haltères</h5>
+                      <p class="card-text">
+                        <span class="badge bg-warning muscle-badge"
+                          >Arrière épaules</span
+                        >
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                  <div class="card exercise-card">
+                    <img
+                      src="https://boxlifemagazine.com/wp-content/uploads//2023/06/curl-biceps-avec-halteres-alterne-1.gif"
+                      class="card-img-top"
+                      alt="Curl poulie"
+                    />
+                    <div class="card-body">
+                      <h5 class="card-title">Curl biceps poulie</h5>
+                      <p class="card-text">
+                        <span class="badge bg-success muscle-badge"
+                          >Biceps</span
+                        >
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                  <div class="card exercise-card">
+                    <img
+                      src="https://www.fitadium.com/conseils/wp-content/uploads/2020/11/03131301-Dumbbell-Hammer-Curl_Forearm_720.gif"
+                      class="card-img-top"
+                      alt="Curl marteau"
+                    />
+                    <div class="card-body">
+                      <h5 class="card-title">Curl marteau haltères</h5>
+                      <p class="card-text">
+                        <span class="badge bg-success muscle-badge"
+                          >Biceps brachial / Avant-bras</span
+                        >
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                  <div class="card exercise-card">
+                    <img
+                      src="https://media.tenor.com/mbebKudZjxYAAAAM/tr%C3%ADceps-pulley.gif"
+                      class="card-img-top"
+                      alt="Extensions triceps corde"
+                    />
+                    <div class="card-body">
+                      <h5 class="card-title">Extensions triceps corde</h5>
+                      <p class="card-text">
+                        <span class="badge bg-danger muscle-badge"
+                          >Triceps</span
+                        >
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                  <div class="card exercise-card">
+                    <img
+                      src="https://fitnessprogramer.com/wp-content/uploads/2021/04/Lever-Tricep-Extension.gif"
+                      class="card-img-top"
+                      alt="Dips machine"
+                    />
+                    <div class="card-body">
+                      <h5 class="card-title">Dips machine</h5>
+                      <p class="card-text">
+                        <span class="badge bg-danger muscle-badge"
+                          >Triceps</span
+                        >
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Jour 8 Repos -->
+            <div class="tab-pane fade" id="day8" role="tabpanel">
+              <h3>Jour 8 – Repos</h3>
+              <p>Repos complet ou activité légère.</p>
+            </div>
+
+            <!-- Jour 9 Legs variante -->
+            <div class="tab-pane fade" id="day9" role="tabpanel">
+              <h3>Jour 9 – Legs (variante)</h3>
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <div class="card exercise-card">
+                    <img
+                      src="https://fitnessprogramer.com/wp-content/uploads/2022/12/Barbell-Pin-Squat.gif"
+                      class="card-img-top"
+                      alt="Front squat"
+                    />
+                    <div class="card-body">
+                      <h5 class="card-title">Front squat</h5>
+                      <p class="card-text">
+                        <span class="badge bg-primary muscle-badge"
+                          >Quadriceps</span
+                        >
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                  <div class="card exercise-card">
+                    <img
+                      src="https://knowledge-fitness.com/wp-content/uploads/2025/01/leg-curl-allonge.gif"
+                      class="card-img-top"
+                      alt="Soulevé de terre jambes tendues"
+                    />
+                    <div class="card-body">
+                      <h5 class="card-title">
+                        Soulevé de terre jambes tendues
+                      </h5>
+                      <p class="card-text">
+                        <span class="badge bg-primary muscle-badge"
+                          >Ischios</span
+                        >
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                  <div class="card exercise-card">
+                    <img
+                      src="https://www.docteur-fitness.com/wp-content/uploads/2021/12/hips-thrust.gif"
+                      class="card-img-top"
+                      alt="Hip thrust"
+                    />
+                    <div class="card-body">
+                      <h5 class="card-title">Hip thrust</h5>
+                      <p class="card-text">
+                        <span class="badge bg-primary muscle-badge"
+                          >Fessiers</span
+                        >
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                  <div class="card exercise-card">
+                    <img
+                      src="https://www.docteur-fitness.com/wp-content/uploads/2022/08/presse-a-cuisses-inclinee.gif"
+                      class="card-img-top"
+                      alt="Presse"
+                    />
+                    <div class="card-body">
+                      <h5 class="card-title">Presse à cuisse</h5>
+                      <p class="card-text">
+                        <span class="badge bg-primary muscle-badge"
+                          >Quadriceps</span
+                        >
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                  <div class="card exercise-card">
+                    <img
+                      src="https://fitnessprogramer.com/wp-content/uploads/2021/02/LEG-EXTENSION.gif"
+                      class="card-img-top"
+                      alt="Leg extension"
+                    />
+                    <div class="card-body">
+                      <h5 class="card-title">Leg extension</h5>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                  <div class="card exercise-card">
+                    <img
+                      src="https://www.docteur-fitness.com/wp-content/uploads/2022/02/leg-curl-assis-machine.gif"
+                      class="card-img-top"
+                      alt="Leg curl"
+                    />
+                    <div class="card-body">
+                      <h5 class="card-title">Leg curl assis</h5>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                  <div class="card exercise-card">
+                    <img
+                      src="https://www.docteur-fitness.com/wp-content/uploads/2021/10/extension-mollets-debout-machine.gif"
+                      class="card-img-top"
+                      alt="Mollets debout"
+                    />
+                    <div class="card-body">
+                      <h5 class="card-title">Mollets debout</h5>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                  <div class="card exercise-card">
+                    <img
+                      src="https://www.docteur-fitness.com/wp-content/uploads/2021/10/extension-mollets-assis-machine.gif"
+                      class="card-img-top"
+                      alt="Mollets assis"
+                    />
+                    <div class="card-body">
+                      <h5 class="card-title">Mollets assis</h5>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Jour 10 Repos -->
+            <div class="tab-pane fade" id="day10" role="tabpanel">
+              <h3>Jour 10 – Repos</h3>
+              <p>
+                Fin du cycle — prendre le temps de récupérer et planifier le
+                prochain cycle.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

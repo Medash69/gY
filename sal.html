@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Programme 10 jours - Gym</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body{padding:20px;background:#f8f9fa}
+    .exercise-card{min-height:140px}
+    .thumb{width:80px;height:60px;object-fit:cover;border-radius:6px}
+    .table-responsive{max-height:420px;overflow:auto}
+    .card-img-two{width:100%;height:140px;object-fit:cover}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 class="mb-4">Programme 10 jours - Gym</h1>
+
+    <!-- Nav tabs -->
+    <ul class="nav nav-tabs" id="daysTab" role="tablist">
+      <!-- tabs will be injected by JS -->
+    </ul>
+
+    <div class="tab-content mt-3" id="daysTabContent">
+      <!-- tab panes injected by JS -->
+    </div>
+
+    <p class="mt-4 text-muted small">Chaque onglet contient la liste des exercices (nom, muscle ciblé, 2 images) et un tableau de suivi avec les colonnes demandées. Utilise le bouton "Ajouter une ligne" pour enregistrer une session.</p>
+  </div>
+
+  <!-- Modal for adding table row -->
+  <div class="modal fade" id="addRowModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Ajouter une ligne de suivi</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+        </div>
+        <div class="modal-body">
+          <form id="rowForm">
+            <div class="row g-2">
+              <div class="col-md-4">
+                <label>Date</label>
+                <input type="date" class="form-control" id="r_date" required>
+              </div>
+              <div class="col-md-4">
+                <label>Mon Poids (matin)</label>
+                <input type="number" step="0.1" class="form-control" id="r_weight_am">
+              </div>
+              <div class="col-md-4">
+                <label>Jour</label>
+                <select class="form-select" id="r_day">
+                  <!-- injected -->
+                </select>
+              </div>
+
+              <div class="col-md-6">
+                <label>Exercice</label>
+                <input type="text" class="form-control" id="r_exercise" placeholder="Nom de l'exercice">
+              </div>
+              <div class="col-md-6">
+                <label>Muscle</label>
+                <input type="text" class="form-control" id="r_muscle" placeholder="Muscle ciblé">
+              </div>
+
+              <div class="col-md-6">
+                <label>Image Exercice (1)</label>
+                <input type="file" accept="image/*" class="form-control" id="r_img1">
+              </div>
+              <div class="col-md-6">
+                <label>Image Exercice (2)</label>
+                <input type="file" accept="image/*" class="form-control" id="r_img2">
+              </div>
+
+              <div class="col-md-3">
+                <label>Répétition</label>
+                <input type="text" class="form-control" id="r_reps" placeholder="ex: 4x8-12">
+              </div>
+              <div class="col-md-3">
+                <label>KG</label>
+                <input type="number" step="0.5" class="form-control" id="r_kg">
+              </div>
+              <div class="col-md-3">
+                <label>Dose Créatine</label>
+                <input type="text" class="form-control" id="r_creatine" placeholder="ex: 5g">
+              </div>
+              <div class="col-md-3">
+                <label>Qte d'eau (L)</label>
+                <input type="number" step="0.1" class="form-control" id="r_water">
+              </div>
+
+              <div class="col-md-4">
+                <label>Calories</label>
+                <input type="number" class="form-control" id="r_calories">
+              </div>
+              <div class="col-md-4">
+                <label>Mon Poids (soir)</label>
+                <input type="number" step="0.1" class="form-control" id="r_weight_pm">
+              </div>
+              <div class="col-md-4">
+                <label>Toilette</label>
+                <input type="text" class="form-control" id="r_toilette" placeholder="ex: ok / pas fait">
+              </div>
+
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+          <button type="button" class="btn btn-primary" id="saveRowBtn">Ajouter</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Programme corrigé (exercices par jour)
+    const programme = {
+      "Jour 1 - Push": [
+        {name:'Développé couché', muscle:'Pectoraux'},
+        {name:'Développé incliné haltères', muscle:'Haut de la poitrine'},
+        {name:'Écartés poulie', muscle:'Pectoraux'},
+        {name:'Développé militaire assis', muscle:'Épaules (ant.)'},
+        {name:'Élévations latérales poulie', muscle:'Épaules (lat.)'},
+        {name:'Extensions triceps à la poulie', muscle:'Triceps'},
+        {name:'Dips assistés', muscle:'Triceps / Pectoraux'}
+      ],
+      "Jour 2 - Pull": [
+        {name:'Tractions pronation', muscle:'Dos (large) '},
+        {name:'Rowing poulie basse', muscle:'Dos (épaisseur)'},
+        {name:'Tirage vertical', muscle:'Grand dorsal'},
+        {name:'Rowing haltère un bras', muscle:'Dos (épaisseur)'},
+        {name:'Face Pull', muscle:'Épaules arrières'},
+        {name:'Curl barre EZ', muscle:'Biceps'},
+        {name:'Curl incliné haltères', muscle:'Biceps long'}
+      ],
+      "Jour 4 - Legs": [
+        {name:'Squat libre', muscle:'Quadriceps / Fessiers'},
+        {name:'Presse à cuisse', muscle:'Quadriceps'},
+        {name:'Fentes marchées', muscle:'Fessiers / Quads'},
+        {name:'Leg extension', muscle:'Quadriceps'},
+        {name:'Leg curl assis', muscle:'Ischio-jambiers'},
+        {name:'Hip thrust', muscle:'Fessiers'},
+        {name:'Mollets debout', muscle:'Mollets'},
+        {name:'Mollets assis', muscle:'Mollets'}
+      ],
+      "Jour 6 - Chest + Back": [
+        {name:'Développé incliné barre', muscle:'Pectoraux (haut)'},
+        {name:'Écartés poulie', muscle:'Pectoraux'},
+        {name:'Rowing barre en T', muscle:'Dos (épaisseur)'},
+        {name:'Tractions supination', muscle:'Dos / Biceps'},
+        {name:'Pull-over haltère', muscle:'Dos / Poitrine'},
+        {name:'Shrugs', muscle:'Trapèzes'}
+      ],
+      "Jour 7 - Shoulder + Bras": [
+        {name:'Développé haltères assis', muscle:'Épaules'},
+        {name:'Élévations latérales', muscle:'Épaules latérales'},
+        {name:'Oiseau', muscle:'Épaules arrières'},
+        {name:'Curl biceps poulie', muscle:'Biceps'},
+        {name:'Curl marteau', muscle:'Brachial / Avant-bras'},
+        {name:'Extensions triceps corde', muscle:'Triceps'},
+        {name:'Dips machine', muscle:'Triceps'}
+      ],
+      "Jour 9 - Legs (variante)": [
+        {name:'Front squat', muscle:'Quadriceps'},
+        {name:'Soulevé de terre jambes tendues', muscle:'Ischios'},
+        {name:'Hip thrust', muscle:'Fessiers'},
+        {name:'Presse à cuisse', muscle:'Quadriceps'},
+        {name:'Leg extension', muscle:'Quadriceps'},
+        {name:'Leg curl assis', muscle:'Ischios'},
+        {name:'Mollets debout', muscle:'Mollets'},
+        {name:'Mollets assis', muscle:'Mollets'}
+      ]
+    };
+
+    // Create 10 tabs (we'll reuse programme keys and empty tabs for rest days)
+    const tabList = document.getElementById('daysTab');
+    const tabContent = document.getElementById('daysTabContent');
+    const dayNames = [];
+    for(let i=1;i<=10;i++) dayNames.push('Jour ' + i);
+
+    dayNames.forEach((d, idx)=>{
+      const tabId = 'tab-'+idx;
+      const paneId = 'pane-'+idx;
+
+      // tab button
+      const li = document.createElement('li'); li.className='nav-item';
+      li.innerHTML = `<button class="nav-link ${idx===0? 'active':''}" id="${tabId}" data-bs-toggle="tab" data-bs-target="#${paneId}" type="button" role="tab">${d}</button>`;
+      tabList.appendChild(li);
+
+      // pane
+      const pane = document.createElement('div');
+      pane.className = 'tab-pane fade ' + (idx===0? 'show active':'');
+      pane.id = paneId; pane.role='tabpanel';
+
+      // Content layout
+      pane.innerHTML = `
+        <div class="row">
+          <div class="col-lg-5">
+            <h5>Exercices</h5>
+            <div class="list-group" id="ex-list-${idx}"></div>
+          </div>
+          <div class="col-lg-7">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <h5>Tableau de suivi</h5>
+              <div>
+                <button class="btn btn-sm btn-success me-2" onclick="openAddModal('${d}')">Ajouter une ligne</button>
+                <button class="btn btn-sm btn-outline-primary" onclick="exportTable('${idx}')">Exporter CSV</button>
+              </div>
+            </div>
+            <div class="table-responsive border rounded p-2 bg-white">
+              <table class="table table-sm" id="table-${idx}">
+                <thead class="table-light sticky-top">
+                  <tr>
+                    <th>Date</th>
+                    <th>Mon Poids</th>
+                    <th>Jour</th>
+                    <th>Exercice</th>
+                    <th>Image Exercice</th>
+                    <th>Image 2</th>
+                    <th>Répétition</th>
+                    <th>KG</th>
+                    <th>Dose Créatine</th>
+                    <th>Qte d'eau (L)</th>
+                    <th>Calories</th>
+                    <th>Mon Poids (soir)</th>
+                    <th>Toilette</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+
+      tabContent.appendChild(pane);
+
+      // Fill exercises list if programme has an entry for that day
+      const keyName = Object.keys(programme)[idx] || null;
+      const exList = pane.querySelector('#ex-list-'+idx);
+      if(keyName && programme[keyName]){
+        programme[keyName].forEach((ex,i)=>{
+          const seed = encodeURIComponent(ex.name + '-' + i + '-' + idx);
+          const img1 = `https://picsum.photos/seed/${seed}1/400/240`;
+          const img2 = `https://picsum.photos/seed/${seed}2/400/240`;
+          const card = document.createElement('div');
+          card.className='card mb-2 exercise-card';
+          card.innerHTML = `
+            <div class='row g-0 align-items-center'>
+              <div class='col-5'>
+                <img src='${img1}' alt='' class='card-img-two'>
+              </div>
+              <div class='col-7'>
+                <div class='card-body py-2'>
+                  <h6 class='card-title mb-1'>${ex.name}</h6>
+                  <p class='small mb-1 text-muted'>Muscle: ${ex.muscle}</p>
+                  <img src='${img2}' alt='' class='thumb me-1'>
+                </div>
+              </div>
+            </div>
+          `;
+          exList.appendChild(card);
+        });
+      } else {
+        exList.innerHTML = '<div class="alert alert-light p-2 small">Aucun exercice défini pour ce jour (jour de repos ou personnalisé).</div>';
+      }
+
+    });
+
+    // Fill day select in modal
+    const daySelect = document.getElementById('r_day');
+    dayNames.forEach(d=>{
+      const opt = document.createElement('option'); opt.value=d; opt.textContent=d; daySelect.appendChild(opt);
+    });
+
+    // Open modal and remember target table index
+    let currentTableIndex = 0;
+    function openAddModal(dayName){
+      document.getElementById('r_day').value = dayName;
+      const modal = new bootstrap.Modal(document.getElementById('addRowModal'));
+      modal.show();
+    }
+
+    // Save row from modal
+    document.getElementById('saveRowBtn').addEventListener('click', async ()=>{
+      const date = document.getElementById('r_date').value;
+      const weight_am = document.getElementById('r_weight_am').value;
+      const day = document.getElementById('r_day').value;
+      const exercise = document.getElementById('r_exercise').value;
+      const muscle = document.getElementById('r_muscle').value;
+      const reps = document.getElementById('r_reps').value;
+      const kg = document.getElementById('r_kg').value;
+      const creatine = document.getElementById('r_creatine').value;
+      const water = document.getElementById('r_water').value;
+      const calories = document.getElementById('r_calories').value;
+      const weight_pm = document.getElementById('r_weight_pm').value;
+      const toilette = document.getElementById('r_toilette').value;
+
+      // determine which table index for the chosen day
+      const idx = dayNames.indexOf(day);
+      const tbody = document.querySelector('#table-'+idx+' tbody');
+      if(!tbody) return;
+
+      // read images if provided
+      const img1file = document.getElementById('r_img1').files[0];
+      const img2file = document.getElementById('r_img2').files[0];
+      const img1data = img1file ? await readFileAsDataURL(img1file) : '';
+      const img2data = img2file ? await readFileAsDataURL(img2file) : '';
+
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${date}</td>
+        <td>${weight_am}</td>
+        <td>${day}</td>
+        <td>${exercise} <div class='small text-muted'>${muscle}</div></td>
+        <td>${img1data? `<img src='${img1data}' class='thumb'>` : ''}</td>
+        <td>${img2data? `<img src='${img2data}' class='thumb'>` : ''}</td>
+        <td>${reps}</td>
+        <td>${kg}</td>
+        <td>${creatine}</td>
+        <td>${water}</td>
+        <td>${calories}</td>
+        <td>${weight_pm}</td>
+        <td>${toilette}</td>
+        <td><button class='btn btn-sm btn-outline-danger' onclick='this.closest("tr").remove()'>Suppr</button></td>
+      `;
+      tbody.prepend(tr);
+
+      // hide modal & reset form
+      const modalEl = document.getElementById('addRowModal');
+      const modal = bootstrap.Modal.getInstance(modalEl);
+      modal.hide();
+      document.getElementById('rowForm').reset();
+    });
+
+    function readFileAsDataURL(file){
+      return new Promise((res, rej)=>{
+        const fr = new FileReader(); fr.onload = ()=>res(fr.result); fr.onerror = rej; fr.readAsDataURL(file);
+      });
+    }
+
+    // Export table to CSV (images as data URLs will be omitted to keep CSV small)
+    function exportTable(idx){
+      const table = document.getElementById('table-'+idx);
+      if(!table) return;
+      const rows = Array.from(table.querySelectorAll('tbody tr'));
+      let csv = [];
+      const headers = Array.from(table.querySelectorAll('thead th')).slice(0,-1).map(h=>'"'+h.textContent.trim()+'"');
+      csv.push(headers.join(','));
+      rows.forEach(r=>{
+        const cols = Array.from(r.children).slice(0,-1).map(td=>{
+          // remove imgs and keep alt/text
+          let text = td.textContent.replace(/\n/g,' ').replace(/\s+/g,' ').trim();
+          return '"'+text+'"';
+        });
+        csv.push(cols.join(','));
+      });
+      const blob = new Blob([csv.join('\n')],{type:'text/csv'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href=url; a.download = dayNames[idx].replace(/\s+/g,'_') + '.csv'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    }
+
+    // expose export function globally
+    window.exportTable = exportTable;
+    window.openAddModal = openAddModal;
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Programme 10 jours - Entraînement</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        background: #f8f9fa;
+      }
+
+      /* Full largeur + padding */
+      .container-fluid-custom {
+        width: 100%;
+        padding-left: 40px;
+        padding-right: 40px;
+      }
+
+      /* Liste jours largeur fixe */
+      .sidebar-days {
+        width: 300px;
+        flex: 0 0 300px;
+      }
+
+      /* Images grandes */
+      .exercise-card img {
+        object-fit: cover;
+        width: 100%;
+        max-width: 600px;
+        height: 600px;
+        margin: 0 auto;
+        display: block;
+      }
+
+      .muscle-badge {
+        font-size: 0.8rem;
+      }
+
+      .day-tab {
+        max-height: 95vh;
+        overflow-y: auto;
+        padding-right: 8px;
+      }
+
+      .exercise-row {
+        margin-bottom: 1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-3">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#">Programme 10 jours</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navMenu"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="#">Entraînement</a>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Full écran avec padding -->
+    <div class="container-fluid-custom">
+      <div class="d-flex">
+        <!-- Liste des jours -->
+        <div class="sidebar-days me-3">
+          <div class="list-group" id="list-tab" role="tablist">
+            <button
+              class="list-group-item list-group-item-action active"
+              id="list-day1-list"
+              data-bs-toggle="list"
+              data-bs-target="#day1"
+              type="button"
+              role="tab"
+            >
+              Jour 1 – Push
+            </button>
+            <button
+              class="list-group-item list-group-item-action"
+              id="list-day2-list"
+              data-bs-toggle="list"
+              data-bs-target="#day2"
+              type="button"
+              role="tab"
+            >
+              Jour 2 – Pull
+            </button>
+            <button
+              class="list-group-item list-group-item-action"
+              id="list-day3-list"
+              data-bs-toggle="list"
+              data-bs-target="#day3"
+              type="button"
+              role="tab"
+            >
+              Jour 3 – Repos
+            </button>
+            <button
+              class="list-group-item list-group-item-action"
+              id="list-day4-list"
+              data-bs-toggle="list"
+              data-bs-target="#day4"
+              type="button"
+              role="tab"
+            >
+              Jour 4 – Legs
+            </button>
+            <button
+              class="list-group-item list-group-item-action"
+              id="list-day5-list"
+              data-bs-toggle="list"
+              data-bs-target="#day5"
+              type="button"
+              role="tab"
+            >
+              Jour 5 – Repos
+            </button>
+            <button
+              class="list-group-item list-group-item-action"
+              id="list-day6-list"
+              data-bs-toggle="list"
+              data-bs-target="#day6"
+              type="button"
+              role="tab"
+            >
+              Jour 6 – Chest + Back
+            </button>
+            <button
+              class="list-group-item list-group-item-action"
+              id="list-day7-list"
+              data-bs-toggle="list"
+              data-bs-target="#day7"
+              type="button"
+              role="tab"
+            >
+              Jour 7 – Shoulder + Bras
+            </button>
+            <button
+              class="list-group-item list-group-item-action"
+              id="list-day8-list"
+              data-bs-toggle="list"
+              data-bs-target="#day8"
+              type="button"
+              role="tab"
+            >
+              Jour 8 – Repos
+            </button>
+            <button
+              class="list-group-item list-group-item-action"
+              id="list-day9-list"
+              data-bs-toggle="list"
+              data-bs-target="#day9"
+              type="button"
+              role="tab"
+            >
+              Jour 9 – Legs (var.)
+            </button>
+            <button
+              class="list-group-item list-group-item-action"
+              id="list-day10-list"
+              data-bs-toggle="list"
+              data-bs-target="#day10"
+              type="button"
+              role="tab"
+            >
+              Jour 10 – Repos
+            </button>
+          </div>
+        </div>
+
+        <!-- Contenu exercices -->
+        <div class="flex-grow-1">
+          <div class="tab-content day-tab" id="nav-tabContent">
+            <!-- Jour 1 -->
+            <div class="tab-pane fade show active" id="day1" role="tabpanel">
+              <h3>Jour 1 – Push (Poitrine + Épaules avant + Triceps)</h3>
+
+              <div class="exercise-row row">
+                <div class="col-md-6">
+                  <div class="card exercise-card">
+                    <img
+                      src="https://www.docteur-fitness.com/wp-content/uploads/2019/08/developpe-couche.gif"
+                      alt="Développé couché"
+                    />
+                    <div class="card-body">
+                      <h5 class="card-title">Développé couché (barre)</h5>
+                      <span class="badge bg-primary muscle-badge">Pectoraux</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <div class="card exercise-card">
+                    <img
+                      src="https://www.docteur-fitness.com/wp-content/uploads/2000/06/developpe-incline-halteres-exercice-musculation.gif"
+                      alt="Développé incliné"
+                    />
+                    <div class="card-body">
+                      <h5 class="card-title">Développé incliné haltères</h5>
+                      <span class="badge bg-primary muscle-badge">Haut de la poitrine</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Autres jours restent inchangés -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
